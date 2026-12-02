@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+
+    <!-- Exclude sensitive secure preferences and keyset files from backup -->
+    <exclude domain="sharedpref" path="phrase_echo_secure_prefs.xml" />
+    <exclude domain="sharedpref" path="phrase_echo_secure_prefs_fallback.xml" />
+    <exclude domain="sharedpref" path="__androidx_security_crypto_encrypted_prefs_keyset__.xml" />
+    <exclude domain="sharedpref" path="__androidx_security_master_key_keyset__.xml" />
+</full-backup-content>

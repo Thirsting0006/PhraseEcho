@@ -1,0 +1,143 @@
+# PhraseEcho Cross-Platform Behavior Contract
+
+**Status**: Current stable contract  
+**Last Updated**: 2026-10-26 (EchoFlow v5.3 retraining and Radio scope implemented and enabled on both platforms)  
+**Scope**: Business outcomes shared across Android and iOS; does not require sharing runtime code or replicating platform UI state machines.
+
+This contract defines only the outcomes that must match across platforms. Android architecture and physical database details are governed by [Android Application Architecture](android-architecture.md) and [Android Database Design](android-database-design.md); iOS technical implementation is governed by [iOS Architecture & Implementation Design](ios-architecture.md); review scoring, queue selection, and active-training completion are governed by [EchoFlow v5.4 Protocol](echoflow-v5.4-protocol.md).
+
+## 1. Data Fields, Units & Isolation
+
+### Entry
+
+- Non-null fields: `id`, `type`, `text`, `translation`, `categoryId`, `tags`, `weight`, `level`, `streak`, `isMastered`, `nextReviewAt`, `lastReviewedAt`, `totalReviews`, `correctReviews`, `createdAt`, `updatedAt`, `targetLanguageCode`, `easinessFactor`, `currentInterval`, `maxLevelReached`.
+- Nullable fields: `notes`, `phonetic`, `userAudioPath`, `ttsAudioPath`, `lastGrade`, `directCapturedAt`. `lastGrade = null` indicates no prior formal grade; `directCapturedAt` records only direct user capture; `ttsAudioPath` is deprecated and retained for compatibility; `tags` is non-null and frozen to `"[]"`.
+- `nextReviewAt`, `lastReviewedAt`, `createdAt`, and `updatedAt` are Unix epoch milliseconds; `currentInterval` is a duration in milliseconds. `level` is in `1–5`, `lastGrade` is `1`/`2`/`3`, `easinessFactor` is in `1.3–3.0`, and `isMastered` has boolean semantics.
+- `isMastered = true` means the phrase has completed active training, not permanent mastery. Formal grading updates it in the same transaction based on consecutive formal `Good` runs; queues, statistics, and filters rely on this persisted field. Backup and CSV restores preserve file field values per format contracts without silently rewriting them on import.
+
+### Category & ReviewLog
+
+- Category fields `id`, `name`, `isDefault`, `sortOrder`, and `createdAt` are all non-null; `createdAt` is Unix epoch milliseconds and `isDefault` has boolean semantics.
+- ReviewLog fields `id`, `entryId`, `grade`, `levelBefore`, `levelAfter`, `reviewedAt`, `replayCount`, and `isRevealed` are all non-null; `scheduledDueAt` is nullable. Formal grading saves the pre-grade `nextReviewAt`; duplicate capture and historical v1 logs store `null`.
+- `Category(id=1)` is the sole default category. `ReviewLog` inherits learning-language isolation from its `Entry` via `entryId`.
+- Deleting an `Entry` must also delete its `ReviewLog` rows. Deleting a non-default category must first migrate all associated `Entry` rows to `Category(id=1)` and then delete the category atomically—never deleting entries or leaving orphaned entries. The default category cannot be deleted.
+
+### Language Isolation
+
+`Entry.targetLanguageCode` is the learning-data partition key. Add, Library, Review, Statistics, CSV import/export, and duplicate detection must all use the resolved active learning language; never query, merge, update, review, or aggregate across languages. Any future global or cross-language view must be explicitly labeled and never masquerade as current-language results.
+
+## 2. EchoFlow v5.0+ Semantics
+
+Complete EchoFlow behavior consists of grading calculation, the 4-layer opportunity queue, and active-training completion, and must produce identical results per [EchoFlow v5.4 Protocol](echoflow-v5.4-protocol.md) without platform-specific overrides.
+
+- `FORGOT = 1`: Did not understand; first formal grade on a new phrase schedules `4 hours` later, otherwise `24 hours` later; if the previous grade was also `Forgot`, schedules `3 days` later (EchoFlow v5.4).
+- `FUZZY = 2`: Partially understood; first formal grade on a new phrase schedules `4 hours` later, otherwise keeps the current interval clamped between `24 hours` and `3 days`.
+- `GOOD = 3`: Fully understood; first formal grade on a new phrase schedules `4 hours` later, otherwise multiplies the current interval by a fixed `×3`.
+- `easinessFactor` (EF) no longer participates in scheduling calculations and is preserved as-is during grading solely for data and backup compatibility. Starting in EchoFlow v5.4, no grade enters a 30-day cooling period; for legacy cooling entries left over from v5.3 or earlier returning at due time, non-`Good` grades assign `24 hours` for re-practice and `Good` uses `24 hours × 3`, after which normal rules apply. Level mapping and all other details follow the protocol.
+- Every successful grade must atomically update `Entry`, insert a formal `ReviewLog` with `scheduledDueAt`, and update active-training completion based on formal logs; `isRevealed` does not participate in the algorithm.
+- The default batch size is `20`, using a single fixed `now` to select across four layers: `Protected Fresh`, `Active Fuzzy`, `Normal Learning`, and `Recovery`. The first three layers order by `nextReviewAt ASC, id ASC`; `Recovery` orders by `nextReviewAt DESC, id ASC`. Language, optional category, and `isMastered` exclusion apply before opportunity classification.
+- Within `48 hours` of direct capture, the first `3` due formal opportunities belong to `Protected Fresh`; the first or second formal `Good` does not prematurely end protection. `nextReviewAt` remains the earliest eligibility timestamp for each reappearance; after completing the 3rd formal opportunity, the entry transitions naturally according to grade and completion rules.
+- Legacy cooling entries (no longer created as of v5.4) unconditionally belong to `Recovery`. Non-cooling `Fuzzy`/`Forgot` entries use the scheduled due time plus a realistic grace window of `max(currentInterval, 24h)` to distinguish `Active` from `Stale`. Only when due core items are fewer than the batch size (default `20`) does the 8-hour forward `Sweep` run; `21` is used only to probe `hasMore`, and `Sweep` excludes legacy cooling entries.
+- Active-training completion requires the current unbroken consecutive formal `Good` run to have at least `3` formal grades spanning at least `7 days` from first to last (EchoFlow v5.1; v5.0 was `24 hours`). Duplicate/legacy logs with `scheduledDueAt = null` neither count toward nor break a run; formal `Fuzzy`/`Forgot` logs break the run.
+- Duplicate capture still counts as a valid `Good` exposure but does not alter formal scheduling, `Fresh` facts, formal grading state, or `isMastered`.
+- **Manual Retraining (EchoFlow v5.3)**: Users may explicitly trigger retraining only on a single `isMastered = true` `Entry` in the active learning language—never in bulk or automatically. In a single transaction, insert a formal `Forgot` `ReviewLog` (`scheduledDueAt` = previous `nextReviewAt`, `levelAfter = 2`) and set `Entry` to `isMastered = false`, `currentInterval = 24h`, `nextReviewAt = now + 24h`, `level = 2`, `streak = 0`, `lastGrade = FORGOT`, `lastReviewedAt = now`, `totalReviews + 1`; keep `correctReviews`, `easinessFactor`, `maxLevelReached`, and `directCapturedAt` unchanged. The result bypasses cooling checks; subsequent grades and re-completion follow standard EchoFlow rules. If the target does not exist, is no longer completed, or belongs to a different language, write nothing and provide clear feedback. Normal formal grading on an already completed entry keeps it completed.
+
+## 3. UI, Learning, Translation Languages & Speech
+
+### UI Language
+
+UI language follows the system exclusively with no in-app preference stored. Both platforms ship initial UI localization for 7 languages: `zh-Hans`, `en`, `es`, `fr`, `de`, `ja`, and `ko`; if the system preferred language is outside this set, fall back to English. UI language must never alter the learning language, translation target, or any `Entry` data.
+
+### Learning Language
+
+Learning languages use only the following frozen canonical BCP-47 codes:
+
+`ar-SA`, `zh-CN`, `nl-NL`, `en-US`, `fr-FR`, `de-DE`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR`, `pl-PL`, `pt-BR`, `ru-RU`, `es-ES`, `tr-TR`, `uk-UA`, `vi-VN`.
+
+The product does not offer regional variants (e.g., US vs. UK English, Brazilian vs. European Portuguese) and does not display country flags. Region subtags serve solely as stable data keys and platform locale hints. Add, Library, Review, Statistics, CSV, TTS, and STT must all use the active learning language; the original 7 language codes remain unchanged.
+
+When no learning-language preference is set, iOS remains unselected while Android retains its existing English initial default. Unknown non-empty persisted codes must never be silently interpreted as English or Chinese by a generic parser, nor may they rewrite `Entry` records; operations requiring an active learning language must wait for a valid selection.
+
+### Translation Target
+
+"Translate to" is independent of both UI language and learning language, taking only `followSystem` or `manual(canonicalCode)`. Default `followSystem` resolves the first base code in the system preferred language list that belongs to the official catalog; if none resolves, prompt the user to select manually without silently falling back to English or Chinese.
+
+The translation target applies only to automatic offline translation of unsaved input and user-initiated AI requests. Changing the target re-translates the current unsaved source text and applies to newly saved records; existing saved `Entry.translation` values are displayed as-is—never re-detected, tagged, or re-translated. `Entry`, CSV, and full backups do not add a translation-language field. Duplicate source phrases within the same learning language continue merging translations under existing rules.
+
+Automatic translation and AI requests must be keyed by the tuple `(source text, learning language, resolved translation target)`; whenever any component changes, cancel or discard stale results. Automatic offline translation failures must never automatically invoke paid AI.
+
+### TTS & STT
+
+- TTS must speak the active canonical learning language, though platforms need not use the same engine:
+  - Android uses system TTS for all official languages: try the canonical exact locale first, fall back only to the same-language base locale, and fail explicitly if still unavailable.
+  - iOS prioritizes Supertonic 3 for the 17 non-Chinese official languages and uses Apple TTS directly for Chinese. If Supertonic download, loading, synthesis, or playback fails, fall back only to the active learning language's Apple exact locale, then same-language base locale; fail explicitly if still unavailable.
+  - iOS's global male/female voice selector and preview are platform playback capabilities and are not required on Android.
+- STT uses the active learning language's canonical locale and accepts only equivalent locales sharing the same base language; fail explicitly when unsupported.
+- Neither TTS nor STT may switch to another language, the device language, or English, nor auto-detect and continue cross-language.
+
+New languages are enabled only after both Android and iOS implement the exact same code set; neither platform may generate official data for a language the other platform does not yet recognize.
+
+## 4. CSV Contract
+
+- UTF-8 encoding; fields escape commas, double quotes, and newlines per RFC 4180.
+- Standard export has exactly 24 columns in this fixed order: `type,text,phonetic,translation,notes,tags,categoryName,weight,level,streak,isMastered,nextReviewAt,lastReviewedAt,totalReviews,correctReviews,createdAt,updatedAt,targetLanguageCode,userAudioPath,ttsAudioPath,easinessFactor,currentInterval,maxLevelReached,lastGrade`.
+- `id` is not exported and is regenerated on import; `userAudioPath` and `ttsAudioPath` export as empty and import as `null`; `tags` is fixed to `"[]"` on import; `type` is re-derived from `text`; `categoryName` maps to or creates a `Category`.
+- Import supports legacy 20–24 column app formats; missing newer algorithm fields use compatibility defaults defined in authoritative docs. When a language column is present in CSV, every row must match the active canonical learning language; mismatched or mixed languages must not be written.
+- Successful imports must report inserted and updated counts; unreadable files, non-CSV files, zero valid records, or file-level format/language errors must be surfaced clearly. Individual malformed rows may be skipped without misaligned column mapping or wrong-language writes; whenever partial skips occur, the final summary must make clear that the import was not 100% clean.
+- Export includes only active-language data; empty datasets, file-creation failures, or write errors must be surfaced and never report a success path.
+
+## 5. Core Flow Success Outcomes
+
+- **Add**: Creates or updates non-empty valid content under the resolved active learning language. Direct capture writes `createdAt`, `updatedAt`, `directCapturedAt`, and the initial schedule (~4 hours later) using the same `now`; non-direct paths such as CSV or v1 restore never fabricate `Fresh`. Auto-playback failures after saving are surfaced independently without rolling back saved data or misreporting save failure.
+- **Library**: Displays only active-language entries; search, category, type, and learning-state filters never cross language boundaries. Edits modify only user-editable fields and immediately reflect persisted results without overwriting review algorithm state. Platforms may incrementally load list rows, but filter counts, select-all, invert-selection, and batch operations must operate on the full matching set, never just the loaded window.
+- **Review**: Locks the session's learning language; each grade atomically writes `Entry`, formal `ReviewLog`, and completion state per EchoFlow v5.0+, and displays understandable next-review feedback. Failures must never leave partial writes.
+- **Radio & Retraining**: Radio uses the active learning language and Radio category, with playback scope `"All"` (default) or `"Completed Only"`; scope is a local device preference excluded from backups, showing an empty state rather than falling back when empty. Both the active Radio playback card and Library must offer "Retrain" for completed entries, with a ~5-second undo window before commit; undoing writes nothing, commit failures must be visible, and success feedback states only that the phrase becomes eligible again in about 1 day without promising an exact delivery date. Retraining does not interrupt current audio playback.
+- **Statistics**: Aggregates only the active learning language and the Statistics screen's independent category filter; changing the Statistics category does not affect Review or Radio categories. The Statistics category selection is independently persisted and falls back to "All Categories" if the selected category is deleted or missing. All modules share a single fixed `now` and group by each `Entry`'s current category (historical `ReviewLog` rows follow their `Entry`'s current category rather than historical category). Changing language or category regenerates the full snapshot. Deleting an `Entry` removes its historical statistics.
+
+### 5.1 Statistics Business Semantics
+
+- Formal training evidence recognizes only `ReviewLog.scheduledDueAt != null`; `Forgot`, `Fuzzy`, and `Good` all count, whereas duplicate captures and unknown legacy logs do not participate in completion, new-phrase state, or repeated-practice buckets (except the limited legacy activity-trend compatibility rule below).
+- To avoid displaying pre-upgrade practice as zero in 30-day trends, the "30-Day Practice" chart and distinct-phrases-practiced metric use the database-wide earliest `scheduledDueAt != null` log as a compatibility boundary (independent of active language or category filters): pre-boundary legacy logs are included as historical practice activity; from the boundary onward, only non-null formal logs are included. This compatibility data applies only to activity trends and never becomes EchoFlow formal evidence.
+- "Today" uses the local calendar day in the device's current time zone; "Last 7 Days" includes today plus the preceding 6 local calendar days, and "Last 30 Days" includes today plus the preceding 29 local calendar days. Windows include only facts up to fixed `now`, keeping zero values for days without practice.
+- Today's completed opportunities equal the count of all formal `ReviewLog` rows (`scheduledDueAt != null`) occurring on local today (including `Forgot` logs written by manual retraining); multiple formal grades of the same `Entry` on the same day each count. The sum of `Forgot`/`Fuzzy`/`Good` breakdown counts must equal this opportunity count (never taking only the last grade per `Entry`). Daily practice curves deduplicate by `(local date, Entry)`; 30-day "distinct phrases practiced" deduplicates by `Entry` across the entire window and cannot be summed from daily counts. "Last 7 Days / Last 30 Days" are single reporting windows ending today, distinct from the per-point 7-day rolling windows below. The Statistics screen's 7/30-day toggle controls only the Practice Trend chart and its window metrics, not the fixed 56-point "Added vs. Completed" chart.
+- "Currently Trainable" is the immediate eligibility count (`nextReviewAt <= now && isMastered == false`), not a debt that must be cleared to zero or a fixed daily quota.
+- "New Phrases (Last 30 Days)" includes only current `Entry` rows whose `directCapturedAt` falls in the window, partitioned into four mutually exclusive, exhaustive states: Not Started, Active Learning, Almost Completed, and Completed Active Training—where "Almost Completed" is a distinct subset of currently uncompleted entries. Uncompleted entries captured at least `24 hours` ago with zero formal logs count as "Not Started After 24h".
+- "Almost Completed" in trend metrics is strictly defined as: currently uncompleted (`isMastered == false`), having at least 1 review activity in the selected period window (Last 7 or 30 Days), and—scanning full formal log history ordered by `reviewedAt ASC, id ASC`—currently ending in an unbroken consecutive `Good` run of at least `2` grades whose first log is at least `7 days` before fixed `now` (i.e., one more `Good` now satisfies EchoFlow completion). Earlier runs broken by a formal `Fuzzy`/`Forgot` (including manual retraining) do not block eligibility; entries whose trailing run already has a provable completion event, is broken by `Fuzzy`/`Forgot`, has fewer than `2` consecutive `Good` grades, or spans less than `7 days` to `now` must not count as "Almost Completed".
+- "Added vs. Completed" displays `56` points from 55 days ago through today; each point aggregates direct additions and provable active-training completions over that day and its preceding 6 local calendar days (each currently completed `Entry` counts only its most recent completion). These are two independent flow series—not a cohort conversion of the same added phrases, and not paired 1-to-1. Additions read `directCapturedAt`, scanning 6 days prior to the 56-day window (62 days total). Completion events are reconstructed only for currently `isMastered = true` entries from full formal logs ordered by `reviewedAt ASC, id ASC`: when the final formal log concludes a consecutive `Good` run of at least `3` grades spanning at least `24 hours` from first to last, the event timestamp is that final log (completed entries only receive a subsequent formal log upon manual retraining, which is `Forgot`, so the final formal log of a currently completed entry is always its most recent completion grade; re-completed entries after retraining take the new date and the prior completion is not counted separately; `24 hours` is the minimum completion evidence satisfied by both v5.0 and v5.1, not the online completion threshold); `Fuzzy`/`Forgot` breaks a run and `null` logs are transparent. `isMastered = false` produces no completion event; completed entries lacking provable logs remain in the current completed state without fabricating a historical date; both persisted `isMastered` and provable v5 formal log evidence are required. If the database-wide earliest v5 formal evidence date is `E`, the first complete rolling point is no earlier than `E + 6 days`, and earlier points must not be zero-filled; if no formal evidence exists at all, the entire completion series is unverifiable. Unverifiable earlier points remain unavailable and may be omitted by UI rather than disguised as `0`.
+- "Sustained Practice" counts only currently uncompleted entries with at least `1` formal log, bucketed by cumulative formal log count into `1–3`, `4–6`, `7–9`, and `≥10`. The `≥10` share numerator is the 30-day formal log count of those current entries, and the denominator is the 30-day formal log count of all entries in scope (display empty/null when denominator is zero).
+- `isMastered = true` in Statistics copy represents "completed active training for this phrase" and must never be phrased as permanent mastery or proof of real-world listening fluency.
+- **Radio Exposure** updates each `Entry`'s last-heard timestamp when the first playback pass actually starts; automatic repeats do not re-record. Devices store only this single latest timestamp per `Entry` locally (not a per-play event history), so replaying overwrites the previous timestamp; window counts check whether that latest timestamp falls in Today, Last 7 Days, or Last 30 Days, deduplicated by current `Entry`. This state is local short-term device statistics only and is excluded from full backups; restoring learning data clears old exposure along with old entries so exposure accumulates fresh afterward. Persistence failures must never block playback; a count of `0` is a known zero (the UI may hide auxiliary copy/rows, but must never treat `0` as missing statistics).
+- Android and iOS may use different local storage mechanisms, but given a fixed `now`, identical time zone, and identical business fixture, they must produce identical statistics. Statistics must never feed back into EchoFlow scheduling or grading parameters.
+- **Settings**: Language, category, and other user settings are persisted before reporting success. User API keys may be persisted only in platform secure storage; missing keys or secure-storage read/write failures must be surfaced explicitly, with no build-time or bundled credential fallback.
+
+## 6. Failure Visibility & Platform Freedom
+
+Any significant failure that could cause unsaved data, partial saves, wrong language, wrong fields, wrong review state, or mislead the user into believing a speech/network operation succeeded must be surfaced clearly in the current flow. At minimum this includes: invalid input, database write failures, CSV open/parse/language/write failures, unsupported TTS/STT, recording or transcription failures, missing API keys, secure-storage failures, and remote service failures. Failures must never silently continue with another language, stale credentials, or incomplete data.
+
+Android and iOS are free to adopt native UI controls, layouts, animations, loading presentations, TTS/STT APIs, file pickers, permission flows, navigation stacks, back gestures, and cancel/retry interactions. Provided data safety, language isolation, success outcomes, failure visibility, and EchoFlow semantics in this contract are preserved, such differences are not cross-platform defects.
+
+## 7. Full JSON Backup / Restore v1/v2
+
+Full backup is a single compact UTF-8 JSON file bidirectionally compatible between Android and iOS, independent of CSV and platform databases. Import strictly supports frozen `v1` and current `v2`; default export is fixed to `v2`, with no `v2 → v1` downgrade export. The frozen `v1` field set is:
+
+- Root object: `manifest`, `categories`, `entries`, `reviewLogs`.
+- `manifest`: `formatVersion`, `appVersion`, `createdAt`, `categoryCount`, `entryCount`, `reviewLogCount`.
+- `Category`: `id`, `name`, `isDefault`, `sortOrder`, `createdAt`.
+- `Entry`: `id`, `type`, `text`, `translation`, `notes`, `categoryId`, `tags`, `weight`, `level`, `streak`, `nextReviewAt`, `lastReviewedAt`, `isMastered`, `totalReviews`, `correctReviews`, `createdAt`, `updatedAt`, `phonetic`, `targetLanguageCode`, `easinessFactor`, `currentInterval`, `maxLevelReached`, `lastGrade`.
+- `ReviewLog`: `id`, `entryId`, `grade`, `levelBefore`, `levelAfter`, `reviewedAt`, `replayCount`, `isRevealed`.
+
+`v2` adds exactly two required nullable fields on top of `v1`: `Entry.directCapturedAt` and `ReviewLog.scheduledDueAt`. Importing `v1` maps both to `null`; `v2` preserves them faithfully. Omitting a nullable field is still a format error—never silently treat a missing key as `null`.
+
+JSON string fields use strings; boolean fields use JSON booleans; all IDs, timestamps, and millisecond durations use signed 64-bit integers; all other counts, levels, grades, weights, sort orders, and status codes use integers; `easinessFactor` uses a finite JSON number. `notes` and `phonetic` are nullable strings; `lastGrade` is a nullable integer.
+
+Unknown fields are forbidden, and every field defined for the declared version must be present (including `notes`, `phonetic`, and `lastGrade`, which may be JSON `null`). `isMastered` and `isRevealed` use JSON booleans; `Category.isDefault` uses integer `0`/`1`. Key ordering and insignificant whitespace inside JSON objects carry no semantic meaning and must not affect compatibility. `categories`, `entries`, and `reviewLogs` must each be exported sorted by `id` ascending.
+
+`manifest.formatVersion` must be `1` or `2`, and object key sets must match the declared version exactly. `appVersion` is a required string (may be empty) used only for preview. Each export records the exporting app's current version and export timestamp, recomputing counts from the three arrays. Backups cover all learning languages and all three business entity types, captured in a single consistent read transaction; they exclude preferences, API keys, caches, audio file paths, and internal database sequences. `Entry.userAudioPath` and `Entry.ttsAudioPath` are excluded from the JSON schema and always restore as `null`.
+
+Restore strictly rejects files exceeding `64 MiB`, non-UTF-8 content, unknown or missing fields, wrong field types, count mismatches against array lengths, empty `entries` snapshots, duplicate or non-positive IDs, broken foreign keys, `Entry.type` values other than `WORD`/`SENTENCE`, non-finite `easinessFactor`, and snapshots lacking the unique default category `Category(id=1, isDefault=1)`. Every `isDefault` must be `0` or `1`; the default category's name may retain historical values and is not forced to `"General"`.
+
+`manifest.createdAt`, `Category.createdAt`/`sortOrder`, learning language codes, `Entry` business counts, weights, levels, timestamps, intervals, `lastGrade`, and `ReviewLog` grades, levels, timestamps, and replay counts are all restored faithfully from the snapshot without imposing current business-range restrictions during backup validation; `totalReviews` is not required to match log count. Across platforms, all business fields, original IDs, foreign keys, and historical state of `Category`, `Entry`, and `ReviewLog` must be preserved faithfully. Local device Radio exposure is not part of the business snapshot; replacing entries on restore must clear old exposure so it accumulates fresh afterward.
+
+Only after explicit user confirmation may restore replace all three business entity sets inside a single local database transaction; delete and insert order must preserve foreign-key validity, and any conflict, validation, or write failure must roll back completely and keep pre-restore data intact. Restore must never re-normalize or recompute business fields from the snapshot. Original positive IDs are preserved; newly created records after restore must generate non-conflicting positive IDs (gap filling or contiguous sequences are not required).
+
+After the database transaction succeeds, reset the Add category to the default category, clear Review/Statistics category filters, and reset the Statistics trend period to the default 7 days. If preference persistence fails, report "restored with warnings" rather than misreporting database failure. Exporting from Android, restoring on iOS, and re-exporting must yield a business snapshot restorable on Android (and vice versa); the new file's `manifest` uses the new export metadata and need not match the source file byte-for-byte.

@@ -1,0 +1,8 @@
+# .cursorignore
+app/build/
+.gradle/
+.idea/
+**/*.png
+**/*.webp
+**/*.json
+build/

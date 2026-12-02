@@ -1,0 +1,97 @@
+{
+  "manifest": {
+    "formatVersion": 2,
+    "appVersion": "fixture-v5",
+    "createdAt": 1700000000000,
+    "categoryCount": 1,
+    "entryCount": 2,
+    "reviewLogCount": 2
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "General",
+      "isDefault": 1,
+      "sortOrder": 0,
+      "createdAt": 1690000000000
+    }
+  ],
+  "entries": [
+    {
+      "id": 5,
+      "type": "WORD",
+      "text": "hello",
+      "translation": "hola",
+      "notes": null,
+      "categoryId": 1,
+      "tags": "[]",
+      "weight": 50,
+      "level": 1,
+      "streak": 0,
+      "nextReviewAt": 1700000400000,
+      "lastReviewedAt": 0,
+      "isMastered": false,
+      "totalReviews": 0,
+      "correctReviews": 0,
+      "createdAt": 1700000000000,
+      "updatedAt": 1700000000000,
+      "phonetic": null,
+      "targetLanguageCode": "en-US",
+      "easinessFactor": 2.5,
+      "currentInterval": 14400000,
+      "maxLevelReached": 1,
+      "lastGrade": null,
+      "directCapturedAt": 1700000000000
+    },
+    {
+      "id": 99,
+      "type": "SENTENCE",
+      "text": "¿Dónde está la estación?",
+      "translation": "Where is the station?",
+      "notes": "synthetic fixture",
+      "categoryId": 1,
+      "tags": "[]",
+      "weight": 50,
+      "level": 3,
+      "streak": 2,
+      "nextReviewAt": 1700259200000,
+      "lastReviewedAt": 1700000000000,
+      "isMastered": false,
+      "totalReviews": 4,
+      "correctReviews": 3,
+      "createdAt": 1690000000999,
+      "updatedAt": 1700000000123,
+      "phonetic": "/donde/",
+      "targetLanguageCode": "es-ES",
+      "easinessFactor": 2.1,
+      "currentInterval": 259200000,
+      "maxLevelReached": 3,
+      "lastGrade": 3,
+      "directCapturedAt": null
+    }
+  ],
+  "reviewLogs": [
+    {
+      "id": 1000,
+      "entryId": 5,
+      "grade": 3,
+      "levelBefore": 1,
+      "levelAfter": 1,
+      "reviewedAt": 1700000500000,
+      "replayCount": 0,
+      "isRevealed": false,
+      "scheduledDueAt": 1700000400000
+    },
+    {
+      "id": 7000,
+      "entryId": 99,
+      "grade": 3,
+      "levelBefore": 2,
+      "levelAfter": 3,
+      "reviewedAt": 1700000000999,
+      "replayCount": 1,
+      "isRevealed": true,
+      "scheduledDueAt": null
+    }
+  ]
+}

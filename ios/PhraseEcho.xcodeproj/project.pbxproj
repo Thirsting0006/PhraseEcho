@@ -1,0 +1,813 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A20000000000000000000001 /* PhraseEchoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000001 /* PhraseEchoApp.swift */; };
+		A20000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000002 /* ContentView.swift */; };
+		A20000000000000000000003 /* PhraseEchoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000003 /* PhraseEchoTests.swift */; };
+		A20000000000000000000004 /* Phase1DomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000006 /* Phase1DomainTests.swift */; };
+		A20000000000000000000005 /* SupportedLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000007 /* SupportedLanguage.swift */; };
+		A20000000000000000000006 /* TextNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000008 /* TextNormalizer.swift */; };
+		A20000000000000000000007 /* ReviewEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000009 /* ReviewEngine.swift */; };
+		A20000000000000000000008 /* ReviewQueuePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000A /* ReviewQueuePolicy.swift */; };
+		A2000000000000000000000A /* Phase2DataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000C /* Phase2DataTests.swift */; };
+		A2000000000000000000000B /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000D /* Category.swift */; };
+		A2000000000000000000000C /* Entry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000E /* Entry.swift */; };
+		A2000000000000000000000D /* ReviewLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000000F /* ReviewLog.swift */; };
+		A2000000000000000000000E /* BackupWireModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000010 /* BackupWireModels.swift */; };
+		A2000000000000000000000F /* BackupCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000011 /* BackupCodec.swift */; };
+		A20000000000000000000010 /* PhraseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000012 /* PhraseStore.swift */; };
+		A20000000000000000000011 /* Phase3AddTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000013 /* Phase3AddTests.swift */; };
+		A20000000000000000000012 /* WeightCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000014 /* WeightCalculator.swift */; };
+		A20000000000000000000013 /* TextToSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000015 /* TextToSpeechService.swift */; };
+		A20000000000000000000014 /* AddState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000016 /* AddState.swift */; };
+		A20000000000000000000017 /* Phase4ReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000017 /* Phase4ReviewTests.swift */; };
+		A20000000000000000000018 /* ReviewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000018 /* ReviewState.swift */; };
+		A20000000000000000000019 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000019 /* ReviewView.swift */; };
+		A20000000000000000000020 /* Phase45SpeechTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000020 /* Phase45SpeechTests.swift */; };
+		A20000000000000000000021 /* SpeechRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000021 /* SpeechRecognitionService.swift */; };
+		A20000000000000000000022 /* Phase5LibraryDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000022 /* Phase5LibraryDataTests.swift */; };
+		A20000000000000000000023 /* Phase5LibraryStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000023 /* Phase5LibraryStateTests.swift */; };
+		A20000000000000000000024 /* LibraryState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000024 /* LibraryState.swift */; };
+		A20000000000000000000025 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000025 /* LibraryView.swift */; };
+		A20000000000000000000026 /* Phase6CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000026 /* Phase6CoreTests.swift */; };
+		A20000000000000000000027 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000027 /* AppPreferences.swift */; };
+		A20000000000000000000028 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000028 /* KeychainService.swift */; };
+		A20000000000000000000029 /* CSVCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000029 /* CSVCodec.swift */; };
+		A20000000000000000000030 /* SettingsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000030 /* SettingsState.swift */; };
+		A20000000000000000000031 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000031 /* SettingsView.swift */; };
+		A20000000000000000000032 /* Phase6SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000032 /* Phase6SettingsTests.swift */; };
+		A20000000000000000000033 /* Phase7CapabilitiesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000033 /* Phase7CapabilitiesTests.swift */; };
+		A20000000000000000000034 /* AIAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000034 /* AIAnalysisService.swift */; };
+		A20000000000000000000035 /* Phase8StatisticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000035 /* Phase8StatisticsTests.swift */; };
+		A20000000000000000000036 /* StatisticsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000036 /* StatisticsState.swift */; };
+		A20000000000000000000037 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000037 /* StatisticsView.swift */; };
+		A20000000000000000000038 /* SupertonicTTSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000038 /* SupertonicTTSService.swift */; };
+		A20000000000000000000039 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = E80000000000000000000004 /* FluidAudio */; };
+		A2000000000000000000003A /* AppStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003A /* AppStrings.swift */; };
+		A2000000000000000000003B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003B /* Localizable.xcstrings */; };
+		A2000000000000000000003C /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003C /* InfoPlist.xcstrings */; };
+		A2000000000000000000003D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003D /* Assets.xcassets */; };
+		A2000000000000000000003E /* PhraseEchoTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003E /* PhraseEchoTheme.swift */; };
+		A2000000000000000000003F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000003F /* PrivacyInfo.xcprivacy */; };
+		A20000000000000000000040 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000040 /* ThirdPartyNotices.txt */; };
+		A20000000000000000000041 /* StatisticsCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000041 /* StatisticsCore.swift */; };
+		A20000000000000000000042 /* RadioExposure.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000042 /* RadioExposure.swift */; };
+		AC1000000000000000000001 /* ICloudBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000002 /* ICloudBackupService.swift */; };
+		A20000000000000000000050 /* PhraseStoreModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000050 /* PhraseStoreModels.swift */; };
+		A20000000000000000000051 /* PhraseStore+Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000051 /* PhraseStore+Library.swift */; };
+		A20000000000000000000052 /* PhraseStore+Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000052 /* PhraseStore+Review.swift */; };
+		A20000000000000000000053 /* PhraseStore+Statistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000053 /* PhraseStore+Statistics.swift */; };
+		A20000000000000000000054 /* PhraseStore+BackupAndCSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000054 /* PhraseStore+BackupAndCSV.swift */; };
+		A20000000000000000000055 /* HomeInteractionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000055 /* HomeInteractionModels.swift */; };
+		A20000000000000000000056 /* HomeInputComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000056 /* HomeInputComponents.swift */; };
+		A20000000000000000000057 /* PhraseListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000057 /* PhraseListRow.swift */; };
+		A20000000000000000000058 /* SpeechRecognitionTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000058 /* SpeechRecognitionTypes.swift */; };
+		A20000000000000000000059 /* SpeechRecognitionService+Modern.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000000000000000000059 /* SpeechRecognitionService+Modern.swift */; };
+		A2000000000000000000005A /* ReviewState+Radio.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000005A /* ReviewState+Radio.swift */; };
+		A2000000000000000000005B /* ReviewCardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000005B /* ReviewCardComponents.swift */; };
+		A2000000000000000000005C /* ReviewEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000005C /* ReviewEditSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A40000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A50000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000001;
+			remoteInfo = PhraseEcho;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A30000000000000000000001 /* PhraseEchoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEchoApp.swift; sourceTree = "<group>"; };
+		A30000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A30000000000000000000003 /* PhraseEchoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEchoTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000004 /* PhraseEcho.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhraseEcho.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000000000000000000005 /* PhraseEchoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhraseEchoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30000000000000000000006 /* Phase1DomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase1DomainTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000007 /* SupportedLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportedLanguage.swift; sourceTree = "<group>"; };
+		A30000000000000000000008 /* TextNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextNormalizer.swift; sourceTree = "<group>"; };
+		A30000000000000000000009 /* ReviewEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewEngine.swift; sourceTree = "<group>"; };
+		A3000000000000000000000A /* ReviewQueuePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewQueuePolicy.swift; sourceTree = "<group>"; };
+		A3000000000000000000000C /* Phase2DataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase2DataTests.swift; sourceTree = "<group>"; };
+		A3000000000000000000000D /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		A3000000000000000000000E /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
+		A3000000000000000000000F /* ReviewLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewLog.swift; sourceTree = "<group>"; };
+		A30000000000000000000010 /* BackupWireModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupWireModels.swift; sourceTree = "<group>"; };
+		A30000000000000000000011 /* BackupCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupCodec.swift; sourceTree = "<group>"; };
+		A30000000000000000000012 /* PhraseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseStore.swift; sourceTree = "<group>"; };
+		A30000000000000000000013 /* Phase3AddTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase3AddTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000014 /* WeightCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightCalculator.swift; sourceTree = "<group>"; };
+		A30000000000000000000015 /* TextToSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextToSpeechService.swift; sourceTree = "<group>"; };
+		A30000000000000000000016 /* AddState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddState.swift; sourceTree = "<group>"; };
+		A30000000000000000000017 /* Phase4ReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase4ReviewTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000018 /* ReviewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewState.swift; sourceTree = "<group>"; };
+		A30000000000000000000019 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		A30000000000000000000020 /* Phase45SpeechTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase45SpeechTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000021 /* SpeechRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionService.swift; sourceTree = "<group>"; };
+		A30000000000000000000022 /* Phase5LibraryDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase5LibraryDataTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000023 /* Phase5LibraryStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase5LibraryStateTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000024 /* LibraryState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryState.swift; sourceTree = "<group>"; };
+		A30000000000000000000025 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		A30000000000000000000026 /* Phase6CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase6CoreTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000027 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		A30000000000000000000028 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		A30000000000000000000029 /* CSVCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVCodec.swift; sourceTree = "<group>"; };
+		A30000000000000000000030 /* SettingsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsState.swift; sourceTree = "<group>"; };
+		A30000000000000000000031 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A30000000000000000000032 /* Phase6SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase6SettingsTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000033 /* Phase7CapabilitiesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase7CapabilitiesTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000034 /* AIAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAnalysisService.swift; sourceTree = "<group>"; };
+		A30000000000000000000035 /* Phase8StatisticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phase8StatisticsTests.swift; sourceTree = "<group>"; };
+		A30000000000000000000036 /* StatisticsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsState.swift; sourceTree = "<group>"; };
+		A30000000000000000000037 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		A30000000000000000000038 /* SupertonicTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupertonicTTSService.swift; sourceTree = "<group>"; };
+		A3000000000000000000003A /* AppStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStrings.swift; sourceTree = "<group>"; };
+		A3000000000000000000003B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A3000000000000000000003C /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		A3000000000000000000003D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A3000000000000000000003E /* PhraseEchoTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseEchoTheme.swift; sourceTree = "<group>"; };
+		A3000000000000000000003F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A30000000000000000000040 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdPartyNotices.txt; sourceTree = "<group>"; };
+		A30000000000000000000041 /* StatisticsCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsCore.swift; sourceTree = "<group>"; };
+		A30000000000000000000042 /* RadioExposure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioExposure.swift; sourceTree = "<group>"; };
+		AB0000000000000000000002 /* ICloudBackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICloudBackupService.swift; sourceTree = "<group>"; };
+		A30000000000000000000050 /* PhraseStoreModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseStoreModels.swift; sourceTree = "<group>"; };
+		A30000000000000000000051 /* PhraseStore+Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhraseStore+Library.swift"; sourceTree = "<group>"; };
+		A30000000000000000000052 /* PhraseStore+Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhraseStore+Review.swift"; sourceTree = "<group>"; };
+		A30000000000000000000053 /* PhraseStore+Statistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhraseStore+Statistics.swift"; sourceTree = "<group>"; };
+		A30000000000000000000054 /* PhraseStore+BackupAndCSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhraseStore+BackupAndCSV.swift"; sourceTree = "<group>"; };
+		A30000000000000000000055 /* HomeInteractionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInteractionModels.swift; sourceTree = "<group>"; };
+		A30000000000000000000056 /* HomeInputComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInputComponents.swift; sourceTree = "<group>"; };
+		A30000000000000000000057 /* PhraseListRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseListRow.swift; sourceTree = "<group>"; };
+		A30000000000000000000058 /* SpeechRecognitionTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionTypes.swift; sourceTree = "<group>"; };
+		A30000000000000000000059 /* SpeechRecognitionService+Modern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpeechRecognitionService+Modern.swift"; sourceTree = "<group>"; };
+		A3000000000000000000005A /* ReviewState+Radio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReviewState+Radio.swift"; sourceTree = "<group>"; };
+		A3000000000000000000005B /* ReviewCardComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewCardComponents.swift; sourceTree = "<group>"; };
+		A3000000000000000000005C /* ReviewEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewEditSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A60000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000039 /* FluidAudio in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A70000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A70000000000000000000002 /* PhraseEcho */,
+				A70000000000000000000003 /* PhraseEchoTests */,
+				A70000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A70000000000000000000002 /* PhraseEcho */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000001 /* PhraseEchoApp.swift */,
+				A30000000000000000000002 /* ContentView.swift */,
+				A30000000000000000000055 /* HomeInteractionModels.swift */,
+				A30000000000000000000056 /* HomeInputComponents.swift */,
+				A30000000000000000000057 /* PhraseListRow.swift */,
+				A3000000000000000000003E /* PhraseEchoTheme.swift */,
+				A3000000000000000000003B /* Localizable.xcstrings */,
+				A3000000000000000000003C /* InfoPlist.xcstrings */,
+				A3000000000000000000003D /* Assets.xcassets */,
+				A3000000000000000000003F /* PrivacyInfo.xcprivacy */,
+				A30000000000000000000040 /* ThirdPartyNotices.txt */,
+				A70000000000000000000005 /* Domain */,
+				A70000000000000000000006 /* Models */,
+				A70000000000000000000007 /* Data */,
+				A70000000000000000000008 /* Services */,
+				A70000000000000000000009 /* Features */,
+			);
+			path = PhraseEcho;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000003 /* PhraseEchoTests */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000003 /* PhraseEchoTests.swift */,
+				A30000000000000000000006 /* Phase1DomainTests.swift */,
+				A3000000000000000000000C /* Phase2DataTests.swift */,
+				A30000000000000000000013 /* Phase3AddTests.swift */,
+				A30000000000000000000017 /* Phase4ReviewTests.swift */,
+				A30000000000000000000020 /* Phase45SpeechTests.swift */,
+				A30000000000000000000022 /* Phase5LibraryDataTests.swift */,
+				A30000000000000000000023 /* Phase5LibraryStateTests.swift */,
+				A30000000000000000000026 /* Phase6CoreTests.swift */,
+				A30000000000000000000032 /* Phase6SettingsTests.swift */,
+				A30000000000000000000033 /* Phase7CapabilitiesTests.swift */,
+				A30000000000000000000035 /* Phase8StatisticsTests.swift */,
+			);
+			path = PhraseEchoTests;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000004 /* PhraseEcho.app */,
+				A30000000000000000000005 /* PhraseEchoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000005 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000007 /* SupportedLanguage.swift */,
+				A30000000000000000000008 /* TextNormalizer.swift */,
+				A30000000000000000000009 /* ReviewEngine.swift */,
+				A3000000000000000000000A /* ReviewQueuePolicy.swift */,
+				A30000000000000000000014 /* WeightCalculator.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000006 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A3000000000000000000000D /* Category.swift */,
+				A3000000000000000000000E /* Entry.swift */,
+				A3000000000000000000000F /* ReviewLog.swift */,
+				A30000000000000000000042 /* RadioExposure.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000007 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000010 /* BackupWireModels.swift */,
+				A30000000000000000000011 /* BackupCodec.swift */,
+				A30000000000000000000050 /* PhraseStoreModels.swift */,
+				A30000000000000000000012 /* PhraseStore.swift */,
+				A30000000000000000000051 /* PhraseStore+Library.swift */,
+				A30000000000000000000052 /* PhraseStore+Review.swift */,
+				A30000000000000000000053 /* PhraseStore+Statistics.swift */,
+				A30000000000000000000054 /* PhraseStore+BackupAndCSV.swift */,
+				A30000000000000000000029 /* CSVCodec.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000008 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A3000000000000000000003A /* AppStrings.swift */,
+				AB0000000000000000000002 /* ICloudBackupService.swift */,
+				A30000000000000000000015 /* TextToSpeechService.swift */,
+				A30000000000000000000038 /* SupertonicTTSService.swift */,
+				A30000000000000000000058 /* SpeechRecognitionTypes.swift */,
+				A30000000000000000000021 /* SpeechRecognitionService.swift */,
+				A30000000000000000000059 /* SpeechRecognitionService+Modern.swift */,
+				A30000000000000000000027 /* AppPreferences.swift */,
+				A30000000000000000000028 /* KeychainService.swift */,
+				A30000000000000000000034 /* AIAnalysisService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000009 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A7000000000000000000000A /* Add */,
+				A7000000000000000000000B /* Review */,
+				A7000000000000000000000C /* Library */,
+				A7000000000000000000000D /* Settings */,
+				A7000000000000000000000E /* Statistics */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000A /* Add */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000016 /* AddState.swift */,
+			);
+			path = Add;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000B /* Review */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000018 /* ReviewState.swift */,
+				A3000000000000000000005A /* ReviewState+Radio.swift */,
+				A30000000000000000000019 /* ReviewView.swift */,
+				A3000000000000000000005B /* ReviewCardComponents.swift */,
+				A3000000000000000000005C /* ReviewEditSheet.swift */,
+			);
+			path = Review;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000C /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000024 /* LibraryState.swift */,
+				A30000000000000000000025 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000030 /* SettingsState.swift */,
+				A30000000000000000000031 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000E /* Statistics */ = {
+			isa = PBXGroup;
+			children = (
+				A30000000000000000000036 /* StatisticsState.swift */,
+				A30000000000000000000041 /* StatisticsCore.swift */,
+				A30000000000000000000037 /* StatisticsView.swift */,
+			);
+			path = Statistics;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000001 /* PhraseEcho */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000000000000000000001 /* Build configuration list for PBXNativeTarget "PhraseEcho" */;
+			buildPhases = (
+				A90000000000000000000001 /* Sources */,
+				A60000000000000000000001 /* Frameworks */,
+				AA0000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhraseEcho;
+			packageProductDependencies = (
+				E80000000000000000000004 /* FluidAudio */,
+			);
+			productName = PhraseEcho;
+			productReference = A30000000000000000000004 /* PhraseEcho.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000002 /* PhraseEchoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80000000000000000000002 /* Build configuration list for PBXNativeTarget "PhraseEchoTests" */;
+			buildPhases = (
+				A90000000000000000000002 /* Sources */,
+				A60000000000000000000002 /* Frameworks */,
+				AA0000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB0000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = PhraseEchoTests;
+			productName = PhraseEchoTests;
+			productReference = A30000000000000000000005 /* PhraseEchoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A50000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					A10000000000000000000001 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = A10000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = A80000000000000000000003 /* Build configuration list for PBXProject "PhraseEcho" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				es,
+				fr,
+				de,
+				ja,
+				ko,
+				Base,
+			);
+			mainGroup = A70000000000000000000001;
+			packageReferences = (
+				E80000000000000000000003 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+			);
+			productRefGroup = A70000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000001 /* PhraseEcho */,
+				A10000000000000000000002 /* PhraseEchoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2000000000000000000003B /* Localizable.xcstrings in Resources */,
+				A2000000000000000000003C /* InfoPlist.xcstrings in Resources */,
+				A2000000000000000000003D /* Assets.xcassets in Resources */,
+				A2000000000000000000003F /* PrivacyInfo.xcprivacy in Resources */,
+				A20000000000000000000040 /* ThirdPartyNotices.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A90000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000001 /* PhraseEchoApp.swift in Sources */,
+				A20000000000000000000002 /* ContentView.swift in Sources */,
+				A2000000000000000000003E /* PhraseEchoTheme.swift in Sources */,
+				A20000000000000000000005 /* SupportedLanguage.swift in Sources */,
+				A20000000000000000000006 /* TextNormalizer.swift in Sources */,
+				A20000000000000000000007 /* ReviewEngine.swift in Sources */,
+				A20000000000000000000008 /* ReviewQueuePolicy.swift in Sources */,
+				A20000000000000000000012 /* WeightCalculator.swift in Sources */,
+				A2000000000000000000000B /* Category.swift in Sources */,
+				A2000000000000000000000C /* Entry.swift in Sources */,
+				A2000000000000000000000D /* ReviewLog.swift in Sources */,
+				A20000000000000000000042 /* RadioExposure.swift in Sources */,
+				A2000000000000000000000E /* BackupWireModels.swift in Sources */,
+				A2000000000000000000000F /* BackupCodec.swift in Sources */,
+				A20000000000000000000010 /* PhraseStore.swift in Sources */,
+				A20000000000000000000029 /* CSVCodec.swift in Sources */,
+				A20000000000000000000013 /* TextToSpeechService.swift in Sources */,
+				A20000000000000000000038 /* SupertonicTTSService.swift in Sources */,
+				A20000000000000000000021 /* SpeechRecognitionService.swift in Sources */,
+				A20000000000000000000027 /* AppPreferences.swift in Sources */,
+				A20000000000000000000028 /* KeychainService.swift in Sources */,
+				A20000000000000000000034 /* AIAnalysisService.swift in Sources */,
+				A20000000000000000000014 /* AddState.swift in Sources */,
+				A20000000000000000000018 /* ReviewState.swift in Sources */,
+				A20000000000000000000019 /* ReviewView.swift in Sources */,
+				A20000000000000000000024 /* LibraryState.swift in Sources */,
+				A20000000000000000000025 /* LibraryView.swift in Sources */,
+				A20000000000000000000030 /* SettingsState.swift in Sources */,
+				A20000000000000000000031 /* SettingsView.swift in Sources */,
+				A20000000000000000000036 /* StatisticsState.swift in Sources */,
+				A20000000000000000000041 /* StatisticsCore.swift in Sources */,
+				A20000000000000000000037 /* StatisticsView.swift in Sources */,
+				A2000000000000000000003A /* AppStrings.swift in Sources */,
+				AC1000000000000000000001 /* ICloudBackupService.swift in Sources */,
+				A20000000000000000000050 /* PhraseStoreModels.swift in Sources */,
+				A20000000000000000000051 /* PhraseStore+Library.swift in Sources */,
+				A20000000000000000000052 /* PhraseStore+Review.swift in Sources */,
+				A20000000000000000000053 /* PhraseStore+Statistics.swift in Sources */,
+				A20000000000000000000054 /* PhraseStore+BackupAndCSV.swift in Sources */,
+				A20000000000000000000055 /* HomeInteractionModels.swift in Sources */,
+				A20000000000000000000056 /* HomeInputComponents.swift in Sources */,
+				A20000000000000000000057 /* PhraseListRow.swift in Sources */,
+				A20000000000000000000058 /* SpeechRecognitionTypes.swift in Sources */,
+				A20000000000000000000059 /* SpeechRecognitionService+Modern.swift in Sources */,
+				A2000000000000000000005A /* ReviewState+Radio.swift in Sources */,
+				A2000000000000000000005B /* ReviewCardComponents.swift in Sources */,
+				A2000000000000000000005C /* ReviewEditSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A90000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000003 /* PhraseEchoTests.swift in Sources */,
+				A20000000000000000000004 /* Phase1DomainTests.swift in Sources */,
+				A2000000000000000000000A /* Phase2DataTests.swift in Sources */,
+				A20000000000000000000011 /* Phase3AddTests.swift in Sources */,
+				A20000000000000000000017 /* Phase4ReviewTests.swift in Sources */,
+				A20000000000000000000020 /* Phase45SpeechTests.swift in Sources */,
+				A20000000000000000000022 /* Phase5LibraryDataTests.swift in Sources */,
+				A20000000000000000000023 /* Phase5LibraryStateTests.swift in Sources */,
+				A20000000000000000000026 /* Phase6CoreTests.swift in Sources */,
+				A20000000000000000000032 /* Phase6SettingsTests.swift in Sources */,
+				A20000000000000000000033 /* Phase7CapabilitiesTests.swift in Sources */,
+				A20000000000000000000035 /* Phase8StatisticsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AB0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000001 /* PhraseEcho */;
+			targetProxy = A40000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AC0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AC0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PhraseEcho/PhraseEcho.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = M75K3RA78W;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhraseEcho/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PhraseEcho;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thirsting0006.phraseecho;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AC0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PhraseEcho/PhraseEcho.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = M75K3RA78W;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PhraseEcho/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PhraseEcho;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thirsting0006.phraseecho;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AC0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = M75K3RA78W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thirsting0006.phraseecho.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhraseEcho.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PhraseEcho";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = M75K3RA78W;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thirsting0006.phraseecho.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhraseEcho.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PhraseEcho";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A80000000000000000000001 /* Build configuration list for PBXNativeTarget "PhraseEcho" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000003 /* Debug */,
+				AC0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000000000000000000002 /* Build configuration list for PBXNativeTarget "PhraseEchoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000005 /* Debug */,
+				AC0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A80000000000000000000003 /* Build configuration list for PBXProject "PhraseEcho" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000001 /* Debug */,
+				AC0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E80000000000000000000003 /* XCRemoteSwiftPackageReference "FluidAudio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/FluidInference/FluidAudio.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.15.6;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E80000000000000000000004 /* FluidAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E80000000000000000000003 /* XCRemoteSwiftPackageReference "FluidAudio" */;
+			productName = FluidAudio;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A50000000000000000000001 /* Project object */;
+}

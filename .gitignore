@@ -1,0 +1,69 @@
+# Cache and build artifacts (root and module level)
+.gradle/
+build/
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment and IDE files
+local.properties
+*.iml
+*.log
+.DS_Store
+build_log.txt
+todo_list_*.png
+
+# Local tool, agent state, and one-off scripts/diagnostics
+/.agent/
+/.asc/
+/.claude/
+/.kotlin/errors/
+/.serena/
+/.superpowers/
+/addwords.txt
+/build_core_icons.py
+/build_core_icons_pro.py
+/build_core_icons_whitelist.py
+/clean-rebuild.sh
+/core_icons_whitelist.json
+/core_icons_whitelist.txt
+/csv_icons.txt
+/entries_export.csv
+/entries_sample.csv
+/extract_core_icons.py
+/fix_icon_csv.py
+/fixed_icons.txt
+/missing_icons.txt
+/migrate-package-names.sh
+/official_icons.txt
+/scripts/complete_task_22.sh
+/scripts/implement_task_22.sh
+/scripts/implement_viewmodel.sh
+/tools/analysis/echoflow_metrics.py
+/update_phase080_weights.py
+/verify-jdk.sh
+/phrase_echo.db
+
+# Images and backup artifacts (exclude local screenshots and backups)
+*.png
+*.jpg
+*.jpeg
+*.apk*.backup
+*.old
+*.bak
+
+# Checked-in application icon assets
+!ios/PhraseEcho/Assets.xcassets/
+!ios/PhraseEcho/Assets.xcassets/**
+
+# Local Xcode user interface state
+xcuserdata/
+*.xcuserstate
+
+# Local Xcode build products and workspace state
+/.build/
+/ios/PhraseEcho.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+
+# Local backups containing real learning data; keep synthetic fixtures trackable
+/test-fixtures/PhraseEcho_Backup_*.json

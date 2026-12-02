@@ -1,0 +1,100 @@
+{
+  "manifest": {
+    "formatVersion": 1,
+    "appVersion": "fixture-1",
+    "createdAt": 1700000000000,
+    "categoryCount": 2,
+    "entryCount": 2,
+    "reviewLogCount": 2
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "General",
+      "isDefault": 1,
+      "sortOrder": 0,
+      "createdAt": 1690000000000
+    },
+    {
+      "id": 37,
+      "name": "Historias",
+      "isDefault": 0,
+      "sortOrder": -6,
+      "createdAt": -7
+    }
+  ],
+  "entries": [
+    {
+      "id": 5,
+      "type": "WORD",
+      "text": "hello",
+      "translation": "hola",
+      "notes": null,
+      "categoryId": 1,
+      "tags": "[]",
+      "weight": -7,
+      "level": 99,
+      "streak": -4,
+      "nextReviewAt": -123,
+      "lastReviewedAt": 0,
+      "isMastered": false,
+      "totalReviews": -2,
+      "correctReviews": 99,
+      "createdAt": -1,
+      "updatedAt": 2,
+      "phonetic": null,
+      "targetLanguageCode": "en-US",
+      "easinessFactor": 4.25,
+      "currentInterval": -9,
+      "maxLevelReached": 12,
+      "lastGrade": null
+    },
+    {
+      "id": 99,
+      "type": "SENTENCE",
+      "text": "¿Dónde está la estación?",
+      "translation": "Where is the station?",
+      "notes": "keep punctuation",
+      "categoryId": 37,
+      "tags": "[]",
+      "weight": 0,
+      "level": 0,
+      "streak": 0,
+      "nextReviewAt": 1700000000000,
+      "lastReviewedAt": 1699990000000,
+      "isMastered": true,
+      "totalReviews": 20,
+      "correctReviews": 18,
+      "createdAt": 1690000000999,
+      "updatedAt": 1700000000123,
+      "phonetic": "/donde/",
+      "targetLanguageCode": "es-ES",
+      "easinessFactor": 2.1,
+      "currentInterval": 2592000000,
+      "maxLevelReached": 5,
+      "lastGrade": 3
+    }
+  ],
+  "reviewLogs": [
+    {
+      "id": 1000,
+      "entryId": 5,
+      "grade": 0,
+      "levelBefore": -8,
+      "levelAfter": 77,
+      "reviewedAt": -500,
+      "replayCount": -2,
+      "isRevealed": false
+    },
+    {
+      "id": 7000,
+      "entryId": 99,
+      "grade": 3,
+      "levelBefore": 4,
+      "levelAfter": 5,
+      "reviewedAt": 1700000000999,
+      "replayCount": 7,
+      "isRevealed": true
+    }
+  ]
+}
